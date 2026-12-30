@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>ميزانيتي - تتبع الأجرة والأظرفة الشهرية</title>
+    <meta name="description" content="تطبيق عملي لتتبع الأجرة والميزانية بنظام الأظرفة اليومية والشهرية والسنوية بالدرهم المغربي" />
+    <meta property="og:title" content="ميزانيتي - تتبع الأجرة والأظرفة الشهرية" />
+    <meta property="og:description" content="تطبيق عملي لتتبع الأجرة والميزانية بنظام الأظرفة اليومية والشهرية والسنوية بالدرهم المغربي" />
+    <meta property="og:type" content="website" />
+    <!-- Suppress benign Vite HMR WebSocket errors in cloud/iframe preview -->
+    <script>
+      (function() {
+        // 1. Mock only Vite HMR WebSockets so real WebSockets (e.g. /ws/transcribe) connect normally
+        if (typeof window !== 'undefined') {
+          var OrigWebSocket = window.WebSocket;
+
+          function isViteHmrSocket(url, protocols) {
+            if (protocols === 'vite-hmr') return true;
+            if (Array.isArray(protocols) && protocols.indexOf('vite-hmr') !== -1) return true;
+            var urlStr = typeof url === 'string' ? url : (url && url.toString ? url.toString() : '');
+            if (urlStr.indexOf('/ws/transcribe') !== -1) return false;
+            return urlStr.indexOf('vite-hmr') !== -1 || urlStr.indexOf('@vite') !== -1 || urlStr.indexOf('?token=') !== -1;
+          }
+
+          function SmartWebSocket(url, protocols) {
+            if (!isViteHmrSocket(url, protocols) && typeof OrigWebSocket === 'function') {
+              return protocols !== undefined
+                ? new OrigWebSocket(url, protocols)
+                : new OrigWebSocket(url);
+            }
+
+            var target = new EventTarget();
+            target.url = url;
+            target.protocols = protocols;
+            target.readyState = 1; // WebSocket.OPEN
+            target.bufferedAmount = 0;
+            target.extensions = '';
+            target.protocol = Array.isArray(protocols) ? (protocols[0] || '') : (protocols || '');
+            target.binaryType = 'blob';
+            target.send = function() {};
+            target.close = function() {
+              target.readyState = 3; // WebSocket.CLOSED
+            };
+
+            // Dispatch a clean 'open' event on next tick
+            setTimeout(function() {
+              try {
+                var openEv = new Event('open');
+                target.dispatchEvent(openEv);
+                if (typeof target.onopen === 'function') {
+                  target.onopen(openEv);
+                }
+              } catch (e) {}
+            }, 0);
+
+            return target;
+          }
+
+          SmartWebSocket.CONNECTING = 0;
+          SmartWebSocket.OPEN = 1;
+          SmartWebSocket.CLOSING = 2;
+          SmartWebSocket.CLOSED = 3;
+          SmartWebSocket.prototype = OrigWebSocket ? OrigWebSocket.prototype : EventTarget.prototype;
+
+          window.WebSocket = SmartWebSocket;
+        }
+
+        // 2. Intercept console.error and console.warn for benign Vite HMR logs
+        function isBenignHmr(str) {
+          if (!str) return false;
+          var text = typeof str === 'string'
+            ? str
+            : ((str && (str.message || str.stack || (str.toString ? str.toString() : ''))) || '');
+          return text.indexOf('WebSocket') !== -1 ||
+                 text.indexOf('vite-hmr') !== -1 ||
+                 text.indexOf('@vite/client') !== -1 ||
+                 text.indexOf('closed without opened') !== -1;
+        }
+
+        if (typeof console !== 'undefined') {
+          if (console.error) {
+            var origError = console.error;
+            console.error = function() {
+              for (var i = 0; i < arguments.length; i++) {
+                if (isBenignHmr(arguments[i])) return;
+              }
+              return origError.apply(console, arguments);
+            };
+          }
+          if (console.warn) {
+            var origWarn = console.warn;
+            console.warn = function() {
+              for (var i = 0; i < arguments.length; i++) {
+                if (isBenignHmr(arguments[i])) return;
+              }
+              return origWarn.apply(console, arguments);
+            };
+          }
+        }
+
+        // 3. Catch window unhandled errors and rejections
+        window.addEventListener('error', function(e) {
+          if (isBenignHmr(e.message) || isBenignHmr(e.filename) || isBenignHmr(e.error)) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            return true;
+          }
+        }, true);
+
+        window.addEventListener('unhandledrejection', function(e) {
+          if (isBenignHmr(e.reason)) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            return true;
+          }
+        }, true);
+
+        // 4. Suppress via window.onerror
+        var prevOnError = window.onerror;
+        window.onerror = function(msg, url, line, col, error) {
+          if (isBenignHmr(msg) || isBenignHmr(url) || isBenignHmr(error)) {
+            return true;
+          }
+          if (prevOnError) {
+            return prevOnError.apply(this, arguments);
+          }
+        };
+      })();
+    </script>
+
+    <!-- PWA & Mobile Web App Meta -->
+    <meta id="dynamic-theme-color" name="theme-color" content="#0F766E" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ميزانيتي" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link id="dynamic-app-favicon" rel="icon" type="image/svg+xml" href="/favicon.svg?v=5" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-[#F5F7FA] text-slate-900 dark:bg-[#090E17] dark:text-slate-100 antialiased transition-colors duration-500">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

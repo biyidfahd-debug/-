@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="vaultBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1F2E" />
+      <stop offset="55%" stop-color="#0D3138" />
+      <stop offset="100%" stop-color="#0A2E2A" />
+    </linearGradient>
+    <linearGradient id="emeraldCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="50%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <linearGradient id="envelopeBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E2E8F0" />
+    </linearGradient>
+    <linearGradient id="balanceSeal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#vaultBg)" />
+  <circle cx="256" cy="256" r="210" fill="none" stroke="#10B981" stroke-opacity="0.22" stroke-width="5" />
+  <rect x="128" y="106" width="256" height="172" rx="28" fill="url(#emeraldCard)" />
+  <rect x="172" y="176" width="26" height="50" rx="8" fill="#ECFDF5" />
+  <rect x="214" y="152" width="26" height="74" rx="8" fill="#ECFDF5" />
+  <rect x="256" y="132" width="26" height="94" rx="8" fill="#FFFFFF" />
+  <rect x="92" y="186" width="328" height="222" rx="34" fill="url(#envelopeBody)" />
+  <path d="M102 204 L256 306 L410 204" fill="none" stroke="#0F766E" stroke-opacity="0.25" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="256" cy="296" r="44" fill="#FFFFFF" />
+  <circle cx="256" cy="296" r="35" fill="url(#balanceSeal)" />
+  <path d="M241 297 L251 307 L272 285" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

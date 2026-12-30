@@ -1,0 +1,10 @@
+{
+  "name": "Remix ميزانيتي - تتبع الأجرة والأظرفة الشهرية",
+  "description": "تطبيق عملي لتتبع الأجرة والميزانية بنظام الأظرفة اليومية والشهرية والسنوية بالدرهم المغربي",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
